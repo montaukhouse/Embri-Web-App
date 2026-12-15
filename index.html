@@ -30,6 +30,11 @@ nav{padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:c
 .hero-wrap{position:relative;max-width:640px;margin:0 auto;}
 .hero-wrap video{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#f3ece8;}
 .hero-sound{position:absolute;right:10px;bottom:10px;pointer-events:auto;z-index:3;border:none;border-radius:999px;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);color:#f5f1ee;font-family:'DM Sans',sans-serif;font-size:1.1rem;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+@media (min-width:700px){
+  .hero-wrap{max-width:none;width:100%;}
+  .hero-wrap video{aspect-ratio:2.4/1;max-height:72vh;object-fit:cover;}
+  .hero-sound{right:20px;bottom:16px;}
+}
 .album-bg::after{content:'';z-index:1;}
 .home-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:1.5rem 2rem 2rem;}
 .home-name{font-family:'Raleway',sans-serif;font-size:clamp(3rem,12vw,5.5rem);line-height:1;color:#111;font-weight:100;margin-bottom:0.2rem;letter-spacing:10px;text-transform:uppercase;}
@@ -272,7 +277,7 @@ nav{padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:c
 
 <div class="page active" id="home">
   <div class="album-bg hero-wrap">
-    <video id="heroVideo" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Embri"></video>
+    <video id="heroVideo" src="hero.mp4" data-wide="hero-wide.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Embri"></video>
     <button class="hero-sound" id="heroSound" onclick="toggleHeroSound()" aria-label="Turn sound on"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="14"/><line x1="21" y1="9" x2="16" y2="14"/></svg></button>
   </div>
   <nav></nav>
@@ -1493,6 +1498,10 @@ fetch('/api/track-visit', { method: 'POST' })
 </footer>
 <script>
 var HERO_OFF='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="14"/><line x1="21" y1="9" x2="16" y2="14"/></svg>',HERO_ON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+(function(){
+  var v=document.getElementById('heroVideo');
+  if(v&&window.matchMedia('(min-width:700px)').matches){v.removeAttribute('poster');v.src=v.getAttribute('data-wide');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+})();
 function toggleHeroSound(){
   var v=document.getElementById('heroVideo'),b=document.getElementById('heroSound');
   if(!v)return;
