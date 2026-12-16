@@ -52,6 +52,8 @@ nav{padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:c
 .email-input::placeholder{color:#ccc;}
 .email-btn{background:#111;color:#fff;border:none;padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:300;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
 .email-btn:hover{background:#444;}
+.email-btn{white-space:nowrap;flex-shrink:0;padding:0.75rem 0.9rem;letter-spacing:1.5px;}
+.email-input{min-width:0;}
 .email-msg{font-size:0.65rem;color:#aaa;margin-top:0.35rem;height:1rem;font-style:italic;}
 .action-boxes{display:flex;flex-direction:column;gap:0.35rem;max-width:260px;width:100%;}
 .action-box{width:100%;border:1px solid #bbb;background:rgba(255,255,255,0.88);padding:0.45rem 1rem;display:flex;justify-content:center;cursor:pointer;transition:background 0.2s,border-color 0.2s;backdrop-filter:blur(6px);}
@@ -293,13 +295,10 @@ nav{padding:0.5rem 2rem;display:flex;justify-content:space-between;align-items:c
       <div class="action-box buy-box" onclick="goTo('store')"><span class="box-label">buy now</span></div>
     </div>
     <div class="email-section">
-      <span class="email-label">stay in the loop</span>
-      <div class="email-box" style="margin-bottom:0.4rem;">
-        <input type="text" class="email-input" placeholder="your name" id="nameInput">
-      </div>
+      <span class="email-label">let's connect</span>
       <div class="email-box">
         <input type="email" class="email-input" placeholder="your@email.com" id="emailInput">
-        <button class="email-btn" onclick="submitEmail()">rsvp</button>
+        <button class="email-btn" onclick="submitEmail()">join my newsletter</button>
       </div>
       <p class="email-msg" id="emailMsg"></p>
     </div>
@@ -613,9 +612,8 @@ function goTo(page){
 }
 async function submitEmail(){
   const val=document.getElementById("emailInput").value.trim();
-  const name=document.getElementById("nameInput").value.trim();
+  const name="";
   const msg=document.getElementById("emailMsg");
-  if(!name){msg.style.color="#e57373";msg.textContent="please enter your name.";return;}
   if(!val||!val.includes("@")){msg.style.color="#e57373";msg.textContent="please enter a valid email.";return;}
 
   msg.style.color="#8B6347";msg.textContent="adding you...";
@@ -636,7 +634,6 @@ async function submitEmail(){
 
     msg.style.color="#8B6347";msg.textContent="you're on the list ✓ check your email";
     document.getElementById("emailInput").value="";
-    document.getElementById("nameInput").value="";
     setTimeout(()=>msg.textContent="",5000);
   }catch(err){
     console.error(err);
